@@ -63,6 +63,7 @@ link("pomodoor://timer/skip"); expect("a break shows the break sign", shows("bre
 link("pomodoor://status/recording"); expect("recording shows during a break", shows("recording"))
 link("pomodoor://clear"); expect("clearing goes back to the break sign", shows("break"))
 link("pomodoor://timer/reset"); expect("resetting goes back to the clock", lambda: any(p == "/switchApp" for p, _ in seen))
+link("pomodoor://status/christmas"); expect("a holiday shows its sign", shows("christmas"))
 subprocess.run(["open", "-n", str(APP)]); time.sleep(4)
 if len(running()) != 1:
     sys.exit(f"FAIL: {len(running())} copies are running")

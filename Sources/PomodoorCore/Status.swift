@@ -10,6 +10,14 @@ public enum Status: String, CaseIterable, Codable, Identifiable, Sendable {
     case mummyOnly = "mummy-only"
     case almostPlaytime = "almost-playtime"
     case playtime
+    case christmas
+    case easter
+    case thanksgiving
+    case halloween
+
+    /// These have their own menu, so the everyday buttons stay short.
+    public static let holidays: [Status] = [.christmas, .easter, .thanksgiving, .halloween]
+    public static let everyday = allCases.filter { !holidays.contains($0) }
 
     public var id: String { rawValue }
 
@@ -23,6 +31,10 @@ public enum Status: String, CaseIterable, Codable, Identifiable, Sendable {
         case .mummyOnly: return "Mummy only"
         case .almostPlaytime: return "Almost playtime"
         case .playtime: return "Playtime"
+        case .christmas: return "Christmas"
+        case .easter: return "Easter"
+        case .thanksgiving: return "Thanksgiving"
+        case .halloween: return "Halloween"
         }
     }
 
@@ -36,6 +48,10 @@ public enum Status: String, CaseIterable, Codable, Identifiable, Sendable {
         case .mummyOnly: return "🔑"
         case .almostPlaytime: return "⏳"
         case .playtime: return "🎮"
+        case .christmas: return "🎄"
+        case .easter: return "🐣"
+        case .thanksgiving: return "🦃"
+        case .halloween: return "🎃"
         }
     }
 
@@ -50,6 +66,10 @@ public enum Status: String, CaseIterable, Codable, Identifiable, Sendable {
         case .mummyOnly: return "key.fill"
         case .almostPlaytime: return "hourglass"
         case .playtime: return "gamecontroller.fill"
+        case .christmas: return "gift.fill"
+        case .easter: return "hare.fill"
+        case .thanksgiving: return "leaf.fill"
+        case .halloween: return "moon.stars.fill"
         }
     }
 
@@ -57,7 +77,7 @@ public enum Status: String, CaseIterable, Codable, Identifiable, Sendable {
     public var canAllowMummy: Bool {
         switch self {
         case .recording, .meeting, .focus, .working, .onBreak: return true
-        case .mummyOnly, .almostPlaytime, .playtime: return false
+        case .mummyOnly, .almostPlaytime, .playtime, .christmas, .easter, .thanksgiving, .halloween: return false
         }
     }
 

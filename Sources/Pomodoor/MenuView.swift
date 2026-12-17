@@ -37,15 +37,10 @@ struct MenuView: View {
     private var statusPicker: some View {
         VStack(alignment: .leading, spacing: 8) {
             LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 6) {
-                ForEach(Status.allCases) { status in
-                    StatusButton(status: status, isOn: model.status == status) {
-                        if model.manual?.status == status && model.status == status {
-                            model.clear()
-                        } else {
-                            model.pick(status, minutes: minutes == 0 ? nil : minutes)
-                        }
-                    }
+                ForEach(Status.everyday) { status in
+                    StatusButton(status: status, isOn: model.status == status) { choose(status) }
                 }
+                holidayMenu
                 Button { model.clear() } label: {
                     Text("Clear").frame(maxWidth: .infinity, minHeight: 24)
                 }
@@ -56,6 +51,28 @@ struct MenuView: View {
                 ForEach([15, 30, 45, 60, 90, 120], id: \.self) { Text("\($0) minutes").tag($0) }
             }
             Toggle("Mummy can still come in", isOn: $model.settings.allowMummy)
+        }
+    }
+
+    private var holidayMenu: some View {
+        let current = model.status.flatMap { Status.holidays.contains($0) ? $0 : nil }
+        return Menu {
+            ForEach(Status.holidays) { status in
+                Toggle("\(status.emoji) \(status.title)", isOn: Binding(get: { current == status }, set: { _ in choose(status) }))
+            }
+        } label: {
+            Text(current.map { "\($0.emoji) \($0.title)" } ?? "🎉 Holidays")
+        }
+        .frame(maxWidth: .infinity, minHeight: 24)
+        .background(current != nil ? Color.accentColor.opacity(0.25) : Color.clear, in: RoundedRectangle(cornerRadius: 6))
+    }
+
+    /// Choosing the status that's already up takes it down.
+    private func choose(_ status: Status) {
+        if model.manual?.status == status && model.status == status {
+            model.clear()
+        } else {
+            model.pick(status, minutes: minutes == 0 ? nil : minutes)
         }
     }
 
