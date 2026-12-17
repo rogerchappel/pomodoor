@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleName</key>
+    <string>Pomodoor</string>
+    <key>CFBundleDisplayName</key>
+    <string>Pomodoor</string>
+    <key>CFBundleExecutable</key>
+    <string>Pomodoor</string>
+    <key>CFBundleIdentifier</key>
+    <string>io.github.rogerchappel.pomodoor</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
+    <key>CFBundleShortVersionString</key>
+    <string>0.1.0</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>14.0</string>
+    <key>LSMultipleInstancesProhibited</key>
+    <true/>
+    <key>LSUIElement</key>
+    <true/>
+    <key>NSHighResolutionCapable</key>
+    <true/>
+    <key>NSLocalNetworkUsageDescription</key>
+    <string>Pomodoor sends your status to the pixel display on your network.</string>
+    <!-- The display only speaks plain HTTP. Pomodoor contacts the one address you enter. -->
+    <key>NSAppTransportSecurity</key>
+    <dict>
+        <key>NSAllowsArbitraryLoads</key>
+        <true/>
+    </dict>
+    <key>CFBundleURLTypes</key>
+    <array>
+        <dict>
+            <key>CFBundleURLName</key>
+            <string>io.github.rogerchappel.pomodoor</string>
+            <key>CFBundleURLSchemes</key>
+            <array>
+                <string>pomodoor</string>
+            </array>
+        </dict>
+    </array>
+</dict>
+</plist>
