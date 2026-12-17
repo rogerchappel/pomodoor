@@ -62,6 +62,12 @@ final class PomodoorCoreTests: XCTestCase {
         XCTAssertEqual(status(ManualStatus(status: .working), onBreak(), after(25)), .onBreak)
     }
 
+    func testHolidaysGiveWayToBreaks() {
+        XCTAssertEqual(Status.everyday.count, 8)
+        XCTAssertEqual(status(ManualStatus(status: .christmas), onBreak(), after(26)), .onBreak)
+        XCTAssertEqual(Status.christmas.signName(allowMummy: true), "christmas")
+    }
+
     func testRecordingAndMeetingStayUpThroughBreaks() {
         XCTAssertEqual(status(ManualStatus(status: .recording), onBreak(), after(26)), .recording)
         XCTAssertEqual(status(ManualStatus(status: .meeting), onBreak(), after(26)), .meeting)
