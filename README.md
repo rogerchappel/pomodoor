@@ -9,6 +9,7 @@ Works without a display too, as a plain menu bar timer.
 ## What it does
 
 - Sets a status: recording, meeting, focus, working, break, mummy only, almost playtime or playtime. Keep it until you change it, or for a set time.
+- Has Christmas, Easter, Thanksgiving and Halloween signs under **Holidays**.
 - Runs focus, break and long break rounds, and shows the right sign for each.
 - Can show the countdown instead of the sign, or let them take turns.
 - Lets "mummy only" alternate with a busy sign.
@@ -58,7 +59,7 @@ open "pomodoor://clear"
 open "pomodoor://timer/toggle"
 ```
 
-Statuses: `recording`, `meeting`, `focus`, `working`, `break`, `mummy-only`, `almost-playtime`, `playtime`. Timer actions: `toggle`, `start`, `pause`, `skip`, `reset`.
+Statuses: `recording`, `meeting`, `focus`, `working`, `break`, `mummy-only`, `almost-playtime`, `playtime`, `christmas`, `easter`, `thanksgiving`, `halloween`. Timer actions: `toggle`, `start`, `pause`, `skip`, `reset`.
 
 On a Stream Deck, add **System > Website** and paste one of the links.
 
