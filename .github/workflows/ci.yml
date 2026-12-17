@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - name: Test the rules
+        run: swift test
+      - name: Build the app
+        run: ./build.sh
+      - name: Launch it and drive it
+        run: python3 scripts/smoke.py
+      - name: Show crash reports
+        if: failure()
+        run: cat ~/Library/Logs/DiagnosticReports/Pomodoor*.ips 2>/dev/null | head -c 20000 || true
